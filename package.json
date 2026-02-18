@@ -1,0 +1,15 @@
+{
+    "name": "controlor",
+    "private": true,
+    "workspaces": [
+        "packages/*",
+        "apps/*",
+        "examples/*"
+    ],
+    "scripts": {
+        "build": "bun run build:dashboard && bun run copy:dashboard && bun run build:core",
+        "build:dashboard": "bun run --filter dashboard build",
+        "copy:dashboard": "rm -rf packages/core/dashboard && mkdir -p packages/core/dashboard && cp -r packages/dashboard/dist/* packages/core/dashboard/",
+        "build:core": "bun run --filter @controlor/core build"
+    }
+}
