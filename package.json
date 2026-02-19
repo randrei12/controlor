@@ -7,7 +7,8 @@
         "examples/*"
     ],
     "scripts": {
-        "build": "bun run build:dashboard && bun run copy:dashboard && bun run build:core",
+        "build": "bun run build:dashboard && bun run copy:dashboard && bun run copy:readme && bun run build:core",
+        "copy:readme": "cp README.md packages/core/README.md",
         "build:dashboard": "bun run --filter dashboard build",
         "copy:dashboard": "rm -rf packages/core/dashboard && mkdir -p packages/core/dashboard && cp -r packages/dashboard/dist/* packages/core/dashboard/",
         "build:core": "bun run --filter @controlor/core build"

@@ -2,3 +2,4 @@ node_modules/
 .history
 dist/
 packages/core/dashboard/
+packages/core/README.md
